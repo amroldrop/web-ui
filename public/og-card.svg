@@ -5,9 +5,12 @@
   </pattern>
   <rect width="1200" height="630" fill="url(#grid)" />
   <rect x="64" y="64" width="1072" height="502" rx="24" stroke="#252D3B" stroke-width="2" fill="#131821" fill-opacity="0.9" />
-  <rect x="116" y="128" width="72" height="72" rx="18" fill="#1A4BFF" fill-opacity="0.16" stroke="#4E78FF" stroke-width="2" />
-  <path d="M152 140C152 140 137 156 137 167.2C137 175.48 143.72 182.2 152 182.2C160.28 182.2 167 175.48 167 167.2C167 156 152 140 152 140Z" stroke="#4E78FF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M145 167L159 167M154 162L159 167L154 172" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="116" y="128" width="72" height="72" rx="18" fill="#0F0E16" stroke="#2D3343" stroke-width="2" />
+  <rect x="128" y="148" width="22" height="16" rx="2.5" stroke="#F4ECE2" stroke-width="2.6" />
+  <line x1="125" y1="166" x2="151" y2="168" stroke="#F4ECE2" stroke-width="3.2" stroke-linecap="round" />
+  <rect x="163" y="150" width="13" height="22" rx="2.5" transform="rotate(14 169 161)" stroke="#F4ECE2" stroke-width="2.6" />
+  <path d="M144 152C151 146 158 147 162 151M161 146L163 152L157 153" stroke="#FF9B1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M160 172C153 178 146 177 142 173M143 178L141 172L147 171" stroke="#FF9B1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
   <text x="212" y="162" fill="#F6F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700">AmrolDrop</text>
   <text x="212" y="192" fill="#8B95A7" font-family="ui-monospace, monospace" font-size="18">FORMERLY DROPLINK • LOCAL WI-FI DIRECT</text>
   <text x="116" y="295" fill="#F6F4EF" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="700">Your devices. Direct link.</text>
