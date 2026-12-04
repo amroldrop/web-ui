@@ -8,6 +8,7 @@ public/data/releases.json
 
 # Logs & local environment
 *.log
+*.tsbuildinfo
 .DS_Store
 Thumbs.db
 .env
