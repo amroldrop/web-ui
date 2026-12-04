@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AmrolDrop (DropLink) — Direct Wireless File Transfer for Windows &amp; Android</title>
+    <meta
+      name="description"
+      content="AmrolDrop (formerly DropLink) transfers files directly between Windows and Android over Windows Mobile Hotspot or local Wi-Fi. QR pairing, ephemeral ECDSA P-256 TLS pinning, SHA-256 verification, and zero cloud servers."
+    />
+    <meta
+      name="keywords"
+      content="AmrolDrop, DropLink, wireless file transfer, Android to Windows file transfer, Windows Mobile Hotspot transfer, local Wi-Fi file sharing, QR pairing, offline file transfer, TLS pinning"
+    />
+    <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0E14" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AmrolDrop" />
+    <meta
+      property="og:title"
+      content="AmrolDrop (DropLink) — Your devices. Direct link. Zero cloud."
+    />
+    <meta
+      property="og:description"
+      content="Fast, offline, bidirectional file transfer between Windows 10/11 and Android using Windows Mobile Hotspot, QR pairing, certificate-pinned TLS, and SHA-256 integrity checks."
+    />
+    <meta property="og:image" content="./og-card.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AmrolDrop (DropLink) — Direct Wireless File Transfer"
+    />
+    <meta
+      name="twitter:description"
+      content="Peer-to-peer local file transfer between Windows and Android. No cloud, no account, no internet required for local transfers."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem("amroldrop-theme");
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          }
+          var params = new URLSearchParams(window.location.search);
+          var urlLang = params.get("lang");
+          var savedLang = localStorage.getItem("amroldrop-lang");
+          var lang = urlLang === "fa" || urlLang === "en" ? urlLang : savedLang === "fa" ? "fa" : "en";
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-paper: 246 244 239;
+  --color-surface: 255 255 255;
+  --color-surface-muted: 237 234 226;
+  --color-ink: 18 20 23;
+  --color-ink-muted: 78 85 96;
+  --color-ink-subtle: 122 130 142;
+  --color-line: 218 214 204;
+  --color-cobalt: 26 75 255;
+  --color-cobalt-soft: 235 240 255;
+  --color-mint: 14 159 110;
+  --color-amber: 217 119 6;
+  --color-instrument: 14 17 22;
+  --color-instrument-panel: 22 27 35;
+  color-scheme: light;
+}
+
+.dark {
+  --color-paper: 11 14 20;
+  --color-surface: 18 22 31;
+  --color-surface-muted: 26 32 44;
+  --color-ink: 243 241 236;
+  --color-ink-muted: 162 170 184;
+  --color-ink-subtle: 114 123 138;
+  --color-line: 38 45 58;
+  --color-cobalt: 78 120 255;
+  --color-cobalt-soft: 24 36 66;
+  --color-mint: 16 185 129;
+  --color-amber: 245 158 11;
+  --color-instrument: 7 9 13;
+  --color-instrument-panel: 14 18 26;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: rgb(var(--color-paper));
+    color: rgb(var(--color-ink));
+    font-family: "Plus Jakarta Sans", "Vazirmatn", "Segoe UI", system-ui, sans-serif;
+    transition: background-color 200ms ease, color 200ms ease;
+    overflow-x: hidden;
+  }
+
+  html[dir="rtl"] body {
+    font-family: "Vazirmatn", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  }
+
+  html[dir="rtl"] .font-display {
+    font-family: "Vazirmatn", "Space Grotesk", system-ui, sans-serif;
+  }
+}
+
+/* Precision drafting dot-grid texture */
+.bg-drafting-grid {
+  background-image: radial-gradient(rgb(var(--color-line) / 0.85) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Hairline architectural rule */
+.hairline-grid {
+  background-image:
+    linear-gradient(to right, rgb(var(--color-line) / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--color-line) / 0.45) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Packet travel animation along wireless bridge */
+@keyframes packet-forward {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(132px);
+    opacity: 0;
+  }
+}
+
+@keyframes packet-reverse {
+  0% {
+    transform: translateX(132px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes qr-scan-line {
+  0%,
+  100% {
+    transform: translateY(4px);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(54px);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.animate-packet-forward {
+  animation: packet-forward 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-packet-reverse {
+  animation: packet-reverse 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-qr-scan {
+  animation: qr-scan-line 2.1s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-packet-forward,
+  .animate-packet-reverse,
+  .animate-qr-scan,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

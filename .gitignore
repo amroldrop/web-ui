@@ -1,0 +1,15 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+
+# Generated release snapshot (regenerated on dev/build)
+public/data/releases.json
+
+# Logs & local environment
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
