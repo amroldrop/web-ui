@@ -18,6 +18,7 @@ export const fa: TranslationContent = {
     faq: "سوالات متداول",
     github: "گیت‌هاب",
     switchLangLabel: "English",
+    switchLangAriaLabel: "تغییر زبان به انگلیسی",
     switchThemeLabel: "تغییر تم روشن/تاریک",
     formerly: "سابقاً DropLink",
   },
@@ -107,6 +108,8 @@ export const fa: TranslationContent = {
     safTarget: "پوشه دریافت SAF",
     partFile: "ثبت اتمیک .part",
     shaVerified: "تاییدشده با SHA-256",
+    dpapiReady: "ذخیره در DPAPI",
+    keystoreAuth: "احراز هویت Keystore",
   },
   howItWorks: {
     eyebrow: "فرآیند اتصال",

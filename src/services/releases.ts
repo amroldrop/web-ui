@@ -236,7 +236,9 @@ export async function loadBuildSnapshot(
   signal?: AbortSignal
 ): Promise<ReleasesSnapshotPayload | null> {
   try {
-    const resp = await fetch("./data/releases.json", { signal });
+    const baseUrl = import.meta.env.BASE_URL || "/";
+    const normalizedBase = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+    const resp = await fetch(`${normalizedBase}data/releases.json`, { signal });
     if (!resp.ok) return null;
     return (await resp.json()) as ReleasesSnapshotPayload;
   } catch {

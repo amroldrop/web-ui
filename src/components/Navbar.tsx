@@ -65,6 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onToggleLang}
+            title={t.nav.switchLangAriaLabel}
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 text-xs font-semibold text-ink transition-colors hover:border-cobalt/60 hover:text-cobalt focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
           >
             <Globe className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />

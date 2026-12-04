@@ -258,4 +258,44 @@ describe("AmrolDrop Website", () => {
     });
     expect(screen.getByText(/app-arm64-v8a-release\.apk/)).toBeInTheDocument();
   });
+
+  it("persists language preference across reloads and syncs URL lang parameter without reloading", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("releases.json")) {
+          return new Response(JSON.stringify(MOCK_SNAPSHOT), { status: 200 });
+        }
+        return new Response("not found", { status: 404 });
+      })
+    );
+
+    window.history.replaceState(null, "", "?lang=en");
+    const user = userEvent.setup();
+    const { unmount } = render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/AmrolDrop_0\.1\.0_x64-setup\.exe/)).toBeInTheDocument();
+    });
+    expect(document.documentElement.lang).toBe("en");
+    expect(document.documentElement.dir).toBe("ltr");
+
+    await user.click(screen.getByRole("button", { name: /فارسی/i }));
+    expect(document.documentElement.lang).toBe("fa");
+    expect(document.documentElement.dir).toBe("rtl");
+    expect(window.localStorage.getItem("amroldrop-lang")).toBe("fa");
+    expect(window.location.search).toContain("lang=fa");
+    expect(screen.getByText(/احراز هویت Keystore/i)).toBeInTheDocument();
+
+    unmount();
+    render(<App />);
+    await waitFor(() => {
+      expect(screen.getByText(/دستگاه‌های شما\. اتصال مستقیم\./i)).toBeInTheDocument();
+    });
+    expect(document.documentElement.lang).toBe("fa");
+    expect(document.documentElement.dir).toBe("rtl");
+
+    window.history.replaceState(null, "", "/");
+  });
 });

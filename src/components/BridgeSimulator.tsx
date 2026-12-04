@@ -164,7 +164,7 @@ export const BridgeSimulator: React.FC<BridgeSimulatorProps> = ({ t }) => {
                   </div>
                   <div className="flex items-center justify-between gap-2 text-[10px] text-ink-subtle">
                     <span className="truncate">ECDSA P-256</span>
-                    <span className="shrink-0 text-mint">DPAPI Ready</span>
+                    <span className="shrink-0 text-mint">{t.simulator.dpapiReady}</span>
                   </div>
                 </div>
               )}
@@ -265,7 +265,7 @@ export const BridgeSimulator: React.FC<BridgeSimulatorProps> = ({ t }) => {
                 <span className="shrink-0 text-mint">SAF</span>
               </div>
               <div className="flex items-center justify-between gap-2 text-[10px] text-ink-subtle">
-                <span className="truncate">Keystore Auth</span>
+                <span className="truncate">{t.simulator.keystoreAuth}</span>
                 <span
                   className={`truncate ${
                     currentStage.id === "verified" ? "font-semibold text-mint" : ""

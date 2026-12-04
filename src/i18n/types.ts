@@ -17,6 +17,7 @@ export interface TranslationContent {
     faq: string;
     github: string;
     switchLangLabel: string;
+    switchLangAriaLabel: string;
     switchThemeLabel: string;
     formerly: string;
   };
@@ -74,6 +75,8 @@ export interface TranslationContent {
     safTarget: string;
     partFile: string;
     shaVerified: string;
+    dpapiReady: string;
+    keystoreAuth: string;
   };
   howItWorks: {
     eyebrow: string;

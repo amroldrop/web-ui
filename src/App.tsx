@@ -20,11 +20,19 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     document.title = t.meta.title;
-    const descMeta = document.querySelector('meta[name="description"]');
-    if (descMeta) {
-      descMeta.setAttribute("content", t.meta.description);
-    }
-  }, [t.meta.description, t.meta.title]);
+    const setMetaContent = (selector: string, content: string) => {
+      const node = document.querySelector(selector);
+      if (node) {
+        node.setAttribute("content", content);
+      }
+    };
+    setMetaContent('meta[name="description"]', t.meta.description);
+    setMetaContent('meta[property="og:title"]', t.meta.title);
+    setMetaContent('meta[property="og:description"]', t.meta.description);
+    setMetaContent('meta[property="og:locale"]', lang === "fa" ? "fa_IR" : "en_US");
+    setMetaContent('meta[name="twitter:title"]', t.meta.title);
+    setMetaContent('meta[name="twitter:description"]', t.meta.description);
+  }, [lang, t.meta.description, t.meta.title]);
 
   return (
     <div className="min-h-screen bg-paper text-ink selection:bg-cobalt selection:text-white">

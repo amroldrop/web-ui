@@ -18,6 +18,7 @@ export const en: TranslationContent = {
     faq: "FAQ",
     github: "GitHub",
     switchLangLabel: "فارسی",
+    switchLangAriaLabel: "Switch language to Persian",
     switchThemeLabel: "Toggle color theme",
     formerly: "formerly DropLink",
   },
@@ -107,6 +108,8 @@ export const en: TranslationContent = {
     safTarget: "SAF Receive Tree",
     partFile: "Atomic .part Commit",
     shaVerified: "SHA-256 Verified",
+    dpapiReady: "DPAPI Ready",
+    keystoreAuth: "Keystore Auth",
   },
   howItWorks: {
     eyebrow: "Connection Workflow",

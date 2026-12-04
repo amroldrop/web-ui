@@ -28,6 +28,15 @@ export function useLanguage() {
     } catch {
       // Ignore storage errors
     }
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("lang") && url.searchParams.get("lang") !== lang) {
+        url.searchParams.set("lang", lang);
+        window.history.replaceState(null, "", url.toString());
+      }
+    } catch {
+      // Ignore history errors in restricted environments
+    }
   }, [lang]);
 
   const setLang = useCallback((next: Language) => {
