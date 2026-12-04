@@ -1,5 +1,5 @@
 import React from "react";
-import { ExternalLink, Github } from "lucide-react";
+import { BookOpen, ExternalLink, Github } from "lucide-react";
 import { REPOSITORIES } from "../config/repositories";
 import type { TranslationContent } from "../i18n";
 import type { ReleasesState } from "../types/release";
@@ -27,16 +27,16 @@ export const Footer: React.FC<FooterProps> = ({ t, releases }) => {
   return (
     <footer className="bg-paper">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-12">
+          <div className="sm:col-span-2 md:col-span-4">
             <div className="flex items-center gap-3">
-              <BrandLogo className="h-9 w-9" />
+              <BrandLogo className="h-9 w-9 shrink-0" />
               <div>
                 <p className="font-display text-lg font-bold text-ink">
                   {t.footer.formerlyNote}
                 </p>
                 <p className="font-mono text-xs text-ink-muted">
-                  {t.footer.versionLabel}: {versionSummary}
+                  {t.footer.versionLabel}: <bdi dir="ltr">{versionSummary}</bdi>
                 </p>
               </div>
             </div>
@@ -45,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ t, releases }) => {
             </p>
           </div>
 
-          <div className="md:col-span-4">
+          <div className="md:col-span-3">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-ink-subtle">
               {t.footer.reposHeading}
             </h3>
@@ -57,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({ t, releases }) => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-ink-muted hover:text-cobalt"
                 >
-                  <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Github className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{t.footer.desktopRepo}</span>
                 </a>
               </li>
@@ -68,7 +68,7 @@ export const Footer: React.FC<FooterProps> = ({ t, releases }) => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-ink-muted hover:text-cobalt"
                 >
-                  <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Github className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{t.footer.mobileRepo}</span>
                 </a>
               </li>
@@ -79,8 +79,38 @@ export const Footer: React.FC<FooterProps> = ({ t, releases }) => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-ink-muted hover:text-cobalt"
                 >
-                  <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Github className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{t.footer.websiteRepo}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-ink-subtle">
+              {t.footer.docsHeading}
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <a
+                  href={REPOSITORIES.desktop.readmeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-ink-muted hover:text-cobalt"
+                >
+                  <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t.footer.desktopDocs}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={REPOSITORIES.mobile.readmeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-ink-muted hover:text-cobalt"
+                >
+                  <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t.footer.mobileDocs}</span>
                 </a>
               </li>
             </ul>

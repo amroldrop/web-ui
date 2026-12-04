@@ -8,6 +8,9 @@ export const en: TranslationContent = {
   },
   nav: {
     skipToContent: "Skip to content",
+    primaryNavAriaLabel: "Primary navigation",
+    mobileNavAriaLabel: "Mobile navigation",
+    toggleMenuAriaLabel: "Toggle navigation menu",
     howItWorks: "How it works",
     capabilities: "Capabilities",
     security: "Security",
@@ -28,6 +31,8 @@ export const en: TranslationContent = {
       "AmrolDrop (formerly DropLink) pairs your Windows 10/11 PC and Android phone over Windows Mobile Hotspot or local Wi-Fi via QR code—streaming files both ways with pinned TLS and SHA-256 verification.",
     downloadWindows: "Download for Windows",
     downloadAndroid: "Download for Android",
+    unavailableWindows: "View Windows Releases",
+    unavailableAndroid: "View Android Releases",
     otherInstallersLink: "MSI / Portable / Android ABIs",
     viewReleases: "View all GitHub Releases",
     loadingVersion: "Checking GitHub Releases…",
@@ -46,6 +51,17 @@ export const en: TranslationContent = {
     title: "Direct Device-to-Device Bridge",
     directionWinToAndroid: "Windows → Android",
     directionAndroidToWin: "Android → Windows",
+    pauseLabel: "Pause simulation",
+    playLabel: "Play simulation",
+    stagesAriaLabel: "Transfer stages",
+    chunksBadge: "256 KiB chunks",
+    shaOkBadge: "SHA-256 OK",
+    outboundQueue: "Outbound queue",
+    safUploadSource: "SAF Picker Upload",
+    readyBadge: "READY",
+    sendBadge: "SEND",
+    recvBadge: "RECV",
+    committedBadge: "COMMITTED",
     stages: [
       {
         id: "hotspot",
@@ -97,6 +113,7 @@ export const en: TranslationContent = {
     title: "Four deterministic steps from cold start to file transfer.",
     subtitle:
       "Built around real Windows WinRT hotspot APIs and Android Scoped Storage—no legacy netsh hacks, no hardcoded IP assumptions, and no internet dependency for transfers.",
+    topologyLabel: "Local Network Topology",
     steps: [
       {
         number: "01",
@@ -183,6 +200,7 @@ export const en: TranslationContent = {
     title: "Local-only trust anchored by physical proximity.",
     subtitle:
       "AmrolDrop does not upload files, tokens, or telemetry to any external server. Security rests on verifiable cryptographic primitives—presented without marketing exaggeration.",
+    tabsAriaLabel: "Security architecture tabs",
     tabs: [
       {
         id: "tls",
@@ -370,9 +388,12 @@ export const en: TranslationContent = {
     formerlyNote: "AmrolDrop (formerly DropLink)",
     reposHeading: "Repositories",
     releasesHeading: "Releases",
+    docsHeading: "Documentation",
     desktopRepo: "Windows Desktop (amroldrop/desktop)",
     mobileRepo: "Android Mobile (amroldrop/mobile)",
     websiteRepo: "Website (amroldrop/web-ui)",
+    desktopDocs: "Desktop README & Docs",
+    mobileDocs: "Android README & Docs",
     desktopReleases: "Windows Releases",
     mobileReleases: "Android Releases",
     orgProfile: "AmrolDrop on GitHub",

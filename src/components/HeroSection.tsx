@@ -27,9 +27,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ t, lang, releases }) =
       <div className="hairline-grid pointer-events-none absolute inset-0 opacity-45" />
 
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Editorial Lead Column */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-muted shadow-sm">
               <span className="h-2 w-2 rounded-full bg-mint" aria-hidden="true" />
               {releases.status === "loading" && !versionTag ? (
@@ -65,8 +65,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ t, lang, releases }) =
                     <ArrowDownToLine className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{t.hero.downloadWindows}</span>
                   </span>
-                  <span className="rounded bg-white/20 px-2 py-0.5 font-mono text-[11px]">
-                    {releases.desktop?.tagName} • {formatBytes(winInstaller.size, lang)}
+                  <span className="shrink-0 whitespace-nowrap rounded bg-white/20 px-2 py-0.5 font-mono text-[11px]">
+                    <bdi dir="ltr">{releases.desktop?.tagName} • {formatBytes(winInstaller.size, lang)}</bdi>
                   </span>
                 </a>
               ) : (
@@ -75,7 +75,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ t, lang, releases }) =
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-cobalt px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-cobalt/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
                 >
                   <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
-                  <span>{t.hero.downloadWindows}</span>
+                  <span>
+                    {releases.status === "loading"
+                      ? t.hero.downloadWindows
+                      : t.hero.unavailableWindows}
+                  </span>
                 </a>
               )}
 
@@ -88,8 +92,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ t, lang, releases }) =
                     <Smartphone className="h-4 w-4 shrink-0 text-mint" aria-hidden="true" />
                     <span>{t.hero.downloadAndroid}</span>
                   </span>
-                  <span className="rounded bg-surface-muted px-2 py-0.5 font-mono text-[11px] text-ink-muted">
-                    {releases.mobile?.tagName} • {formatBytes(androidApk.size, lang)}
+                  <span className="shrink-0 whitespace-nowrap rounded bg-surface-muted px-2 py-0.5 font-mono text-[11px] text-ink-muted">
+                    <bdi dir="ltr">{releases.mobile?.tagName} • {formatBytes(androidApk.size, lang)}</bdi>
                   </span>
                 </a>
               ) : (
@@ -98,7 +102,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ t, lang, releases }) =
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-ink bg-surface px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
                 >
                   <Smartphone className="h-4 w-4 text-mint" aria-hidden="true" />
-                  <span>{t.hero.downloadAndroid}</span>
+                  <span>
+                    {releases.status === "loading"
+                      ? t.hero.downloadAndroid
+                      : t.hero.unavailableAndroid}
+                  </span>
                 </a>
               )}
             </div>
@@ -158,7 +166,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ t, lang, releases }) =
           </div>
 
           {/* Interactive Device Bridge Column */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-7">
             <BridgeSimulator t={t} />
           </div>
         </div>

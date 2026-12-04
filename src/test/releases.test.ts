@@ -167,6 +167,15 @@ describe("GitHub Releases parsing and filtering", () => {
     const parsed = parseWindowsRelease(evil);
     expect(parsed!.nsisInstaller).toBeNull();
 
+    const evilHtmlUrl: GitHubReleaseRaw = {
+      ...makeWindowsRelease(),
+      html_url: "javascript:alert(1)",
+    };
+    expect(parseWindowsRelease(evilHtmlUrl)!.htmlUrl).toBe(
+      "https://github.com/amroldrop/desktop/releases"
+    );
+    expect(selectLatestPublishedRelease(null as unknown as GitHubReleaseRaw[])).toBeNull();
+
     const draft: GitHubReleaseRaw = { ...makeWindowsRelease(), draft: true };
     expect(parseWindowsRelease(draft)).toBeNull();
   });

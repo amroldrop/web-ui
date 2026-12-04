@@ -52,6 +52,18 @@ export const BridgeSimulator: React.FC<BridgeSimulatorProps> = ({ t }) => {
           ? 68
           : 100;
 
+  const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setStageIndex((idx + 1) % t.simulator.stages.length);
+      setAutoPlay(false);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setStageIndex((idx - 1 + t.simulator.stages.length) % t.simulator.stages.length);
+      setAutoPlay(false);
+    }
+  };
+
   return (
     <div className="relative overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_64px_-28px_rgba(18,20,23,0.18)] dark:shadow-[0_24px_64px_-24px_rgba(0,0,0,0.65)]">
       {/* Top Instrument Bar */}
@@ -86,7 +98,7 @@ export const BridgeSimulator: React.FC<BridgeSimulatorProps> = ({ t }) => {
           <button
             type="button"
             onClick={() => setAutoPlay((prev) => !prev)}
-            aria-label={autoPlay ? "Pause simulation" : "Play simulation"}
+            aria-label={autoPlay ? t.simulator.pauseLabel : t.simulator.playLabel}
             className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-line bg-surface text-ink-muted hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
           >
             {autoPlay ? (
@@ -99,23 +111,23 @@ export const BridgeSimulator: React.FC<BridgeSimulatorProps> = ({ t }) => {
       </div>
 
       {/* Device Bridge Canvas (Always LTR internally for technical network clarity) */}
-      <div dir="ltr" className="bg-drafting-grid p-4 sm:p-6">
-        <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[1fr_148px_1fr]">
+      <div dir="ltr" className="bg-drafting-grid p-4 sm:p-5">
+        <div className="grid grid-cols-1 items-center gap-3 xl:grid-cols-[minmax(0,1fr)_112px_minmax(0,1fr)]">
           {/* Windows Node */}
-          <div className="rounded-xl border border-line bg-surface p-3.5 shadow-sm">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-cobalt-soft text-cobalt">
+          <div className="min-w-0 rounded-xl border border-line bg-surface p-3.5 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cobalt-soft text-cobalt">
                   <Laptop className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <div>
-                  <p className="text-xs font-semibold text-ink">Windows 11</p>
-                  <p className="font-mono text-[10px] text-ink-muted">192.168.137.1:52431</p>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-semibold text-ink">Windows 11</p>
+                  <p className="truncate font-mono text-[10px] text-ink-muted">192.168.137.1:52431</p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-mint/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-mint">
-                <Radio className="h-2.5 w-2.5" aria-hidden="true" />
-                {t.simulator.hotspotActive}
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-mint/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-mint">
+                <Radio className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+                <span>{t.simulator.hotspotActive}</span>
               </span>
             </div>
 
@@ -127,26 +139,32 @@ export const BridgeSimulator: React.FC<BridgeSimulatorProps> = ({ t }) => {
                     <div className="animate-qr-scan absolute inset-x-1 top-0 h-0.5 bg-cobalt shadow-[0_0_8px_rgba(26,75,255,0.9)]" />
                   </div>
                   <div className="min-w-0 font-mono text-[10px] text-ink-muted">
-                    <p className="font-semibold text-ink">QR v1 • 300s TTL</p>
+                    <p className="truncate font-semibold text-ink">QR v1 • 300s TTL</p>
                     <p className="truncate">fp: 9f3a…e81c</p>
-                    <p className="text-mint">OsRng token active</p>
+                    <p className="truncate text-mint">OsRng token active</p>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-1.5 font-mono text-[10px]">
-                  <div className="flex items-center justify-between text-ink-muted">
-                    <span>{isForward ? "Outbound queue" : t.simulator.partFile}</span>
-                    <span className="text-ink font-semibold">
-                      {isForward ? "SEND" : currentStage.id === "verified" ? "COMMITTED" : "RECV"}
+                  <div className="flex items-center justify-between gap-2 text-ink-muted">
+                    <span className="truncate">
+                      {isForward ? t.simulator.outboundQueue : t.simulator.partFile}
+                    </span>
+                    <span className="shrink-0 font-semibold text-ink">
+                      {isForward
+                        ? t.simulator.sendBadge
+                        : currentStage.id === "verified"
+                          ? t.simulator.committedBadge
+                          : t.simulator.recvBadge}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between rounded bg-surface px-2 py-1 text-ink">
-                    <span className="truncate">studio_footage.mp4</span>
-                    <span className="ms-2 shrink-0 text-ink-muted">1.42 GB</span>
+                  <div className="flex items-center justify-between gap-2 rounded bg-surface px-2 py-1 text-ink">
+                    <span className="min-w-0 truncate">studio_footage.mp4</span>
+                    <span className="shrink-0 text-ink-muted">1.42 GB</span>
                   </div>
-                  <div className="flex items-center justify-between text-[10px] text-ink-subtle">
-                    <span>ECDSA P-256</span>
-                    <span className="text-mint">DPAPI Ready</span>
+                  <div className="flex items-center justify-between gap-2 text-[10px] text-ink-subtle">
+                    <span className="truncate">ECDSA P-256</span>
+                    <span className="shrink-0 text-mint">DPAPI Ready</span>
                   </div>
                 </div>
               )}
@@ -154,18 +172,18 @@ export const BridgeSimulator: React.FC<BridgeSimulatorProps> = ({ t }) => {
           </div>
 
           {/* Wireless Conduit */}
-          <div className="flex flex-col items-center justify-center py-2">
+          <div className="flex min-w-0 flex-col items-center justify-center py-1.5">
             <div className="mb-1.5 flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-0.5 font-mono text-[10px] font-semibold text-ink">
               <Lock className="h-3 w-3 text-mint" aria-hidden="true" />
               <span>TLS 1.3</span>
             </div>
 
-            <div className="relative flex h-8 w-full max-w-[148px] items-center justify-center">
+            <div className="relative flex h-7 w-full max-w-[200px] items-center justify-center xl:max-w-[112px]">
               <div className="h-[2px] w-full rounded-full bg-line" />
               {currentStage.id === "stream" && (
                 <div className="absolute inset-0 flex items-center">
                   <span
-                    className={`h-2.5 w-5 rounded-full bg-cobalt shadow-[0_0_12px_rgba(26,75,255,0.65)] ${
+                    className={`absolute h-2.5 w-5 rounded-full bg-cobalt shadow-[0_0_12px_rgba(26,75,255,0.65)] ${
                       isForward ? "animate-packet-forward" : "animate-packet-reverse"
                     }`}
                   />
@@ -183,7 +201,7 @@ export const BridgeSimulator: React.FC<BridgeSimulatorProps> = ({ t }) => {
               )}
             </div>
 
-            <div className="mt-1.5 w-full space-y-1">
+            <div className="mt-1.5 w-full max-w-[200px] space-y-1 xl:max-w-none">
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-line/70">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
@@ -192,56 +210,70 @@ export const BridgeSimulator: React.FC<BridgeSimulatorProps> = ({ t }) => {
                   style={{ width: `${streamPercent}%` }}
                 />
               </div>
-              <p className="text-center font-mono text-[10px] text-ink-muted">
+              <p className="truncate text-center font-mono text-[10px] text-ink-muted">
                 {currentStage.id === "stream"
-                  ? "256 KiB chunks"
+                  ? t.simulator.chunksBadge
                   : currentStage.id === "verified"
-                    ? "SHA-256 OK"
+                    ? t.simulator.shaOkBadge
                     : currentStage.shortLabel}
               </p>
             </div>
           </div>
 
           {/* Android Node */}
-          <div className="rounded-xl border border-line bg-surface p-3.5 shadow-sm">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-mint/15 text-mint">
+          <div className="min-w-0 rounded-xl border border-line bg-surface p-3.5 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-mint/15 text-mint">
                   <Smartphone className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <div>
-                  <p className="text-xs font-semibold text-ink">Android</p>
-                  <p className="font-mono text-[10px] text-ink-muted">TRANSPORT_WIFI</p>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-semibold text-ink">Android</p>
+                  <p className="truncate font-mono text-[10px] text-ink-muted">TRANSPORT_WIFI</p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-cobalt-soft px-2 py-0.5 font-mono text-[10px] font-semibold text-cobalt">
-                <ShieldCheck className="h-2.5 w-2.5" aria-hidden="true" />
-                {t.simulator.tlsPinned}
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-cobalt-soft px-2 py-0.5 font-mono text-[10px] font-semibold text-cobalt">
+                <ShieldCheck className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+                <span>{t.simulator.tlsPinned}</span>
               </span>
             </div>
 
-            <div className="mt-3 rounded-lg border border-line/80 bg-surface-muted/50 p-2.5 font-mono text-[10px]">
-              <div className="flex items-center justify-between text-ink-muted">
-                <span className="inline-flex items-center gap-1">
-                  <FolderCheck className="h-3 w-3 text-mint" aria-hidden="true" />
-                  {t.simulator.safTarget}
+            <div className="mt-3 space-y-1.5 rounded-lg border border-line/80 bg-surface-muted/50 p-2.5 font-mono text-[10px]">
+              <div className="flex items-center justify-between gap-2 text-ink-muted">
+                <span className="inline-flex min-w-0 items-center gap-1">
+                  <FolderCheck className="h-3 w-3 shrink-0 text-mint" aria-hidden="true" />
+                  <span className="truncate">
+                    {isForward ? t.simulator.safTarget : t.simulator.safUploadSource}
+                  </span>
                 </span>
-                <span className="font-semibold text-ink">
+                <span className="shrink-0 font-semibold text-ink">
                   {currentStage.id === "verified"
-                    ? "100%"
+                    ? isForward
+                      ? "100%"
+                      : t.simulator.shaOkBadge
                     : currentStage.id === "stream"
                       ? "68%"
-                      : "READY"}
+                      : isForward
+                        ? t.simulator.readyBadge
+                        : t.simulator.sendBadge}
                 </span>
               </div>
-              <div className="mt-1.5 flex items-center justify-between rounded bg-surface px-2 py-1 text-ink">
-                <span className="truncate">/Download/AmrolDrop</span>
-                <span className="ms-2 shrink-0 text-mint">SAF</span>
+              <div className="flex items-center justify-between gap-2 rounded bg-surface px-2 py-1 text-ink">
+                <span className="min-w-0 truncate">
+                  {isForward ? "/Download/AmrolDrop" : "studio_footage.mp4"}
+                </span>
+                <span className="shrink-0 text-mint">SAF</span>
               </div>
-              <div className="mt-1.5 flex items-center justify-between text-[10px] text-ink-subtle">
-                <span>Keystore Auth</span>
-                <span className={currentStage.id === "verified" ? "text-mint font-semibold" : ""}>
-                  {currentStage.id === "verified" ? t.simulator.shaVerified : "withTrustedRoots: false"}
+              <div className="flex items-center justify-between gap-2 text-[10px] text-ink-subtle">
+                <span className="truncate">Keystore Auth</span>
+                <span
+                  className={`truncate ${
+                    currentStage.id === "verified" ? "font-semibold text-mint" : ""
+                  }`}
+                >
+                  {currentStage.id === "verified"
+                    ? t.simulator.shaVerified
+                    : "withTrustedRoots: false"}
                 </span>
               </div>
             </div>
@@ -253,7 +285,7 @@ export const BridgeSimulator: React.FC<BridgeSimulatorProps> = ({ t }) => {
       <div className="border-t border-line bg-surface p-4">
         <div
           role="tablist"
-          aria-label="Transfer stages"
+          aria-label={t.simulator.stagesAriaLabel}
           className="grid grid-cols-2 gap-1.5 sm:grid-cols-4"
         >
           {t.simulator.stages.map((stage, idx) => {
@@ -261,16 +293,19 @@ export const BridgeSimulator: React.FC<BridgeSimulatorProps> = ({ t }) => {
             return (
               <button
                 key={stage.id}
+                id={`sim-tab-${stage.id}`}
                 type="button"
                 role="tab"
                 aria-selected={active}
+                aria-controls={`sim-panel-${stage.id}`}
                 onClick={() => {
                   setStageIndex(idx);
                   setAutoPlay(false);
                 }}
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 className={`rounded-lg border px-2.5 py-2 text-start font-mono text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt ${
                   active
-                    ? "border-cobalt bg-cobalt-soft text-cobalt font-semibold"
+                    ? "border-cobalt bg-cobalt-soft font-semibold text-cobalt"
                     : "border-line bg-paper/60 text-ink-muted hover:text-ink"
                 }`}
               >
@@ -280,14 +315,19 @@ export const BridgeSimulator: React.FC<BridgeSimulatorProps> = ({ t }) => {
           })}
         </div>
 
-        <div className="mt-3 flex flex-col justify-between gap-2 rounded-lg border border-line/80 bg-paper/70 px-3.5 py-2.5 sm:flex-row sm:items-center">
+        <div
+          id={`sim-panel-${currentStage.id}`}
+          role="tabpanel"
+          aria-labelledby={`sim-tab-${currentStage.id}`}
+          className="mt-3 flex flex-col justify-between gap-2 rounded-lg border border-line/80 bg-paper/70 px-3.5 py-2.5 sm:flex-row sm:items-center"
+        >
           <p className="text-xs leading-relaxed text-ink-muted">{currentStage.summary}</p>
           <div className="shrink-0 border-t border-line/70 pt-2 sm:border-s sm:border-t-0 sm:ps-3 sm:pt-0">
             <p className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
               {currentStage.metricLabel}
             </p>
             <p className="font-mono text-xs font-semibold text-ink">
-              {currentStage.metricValue}
+              <bdi dir="ltr">{currentStage.metricValue}</bdi>
             </p>
           </div>
         </div>

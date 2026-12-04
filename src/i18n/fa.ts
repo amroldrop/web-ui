@@ -8,6 +8,9 @@ export const fa: TranslationContent = {
   },
   nav: {
     skipToContent: "پرش به محتوا",
+    primaryNavAriaLabel: "ناوبری اصلی",
+    mobileNavAriaLabel: "ناوبری موبایل",
+    toggleMenuAriaLabel: "باز و بسته کردن منو",
     howItWorks: "نحوه کار",
     capabilities: "قابلیت‌ها",
     security: "امنیت",
@@ -28,6 +31,8 @@ export const fa: TranslationContent = {
       "AmrolDrop (سابقاً DropLink) رایانه ویندوز ۱۰/۱۱ و گوشی اندرویدی شما را از طریق Mobile Hotspot ویندوز یا وای‌فای محلی با اسکن QR متصل می‌کند و فایل‌ها را دوطرفه با گواهی پین‌شده TLS و راستی‌آزمایی SHA-256 منتقل می‌نماید.",
     downloadWindows: "دانلود برای ویندوز",
     downloadAndroid: "دانلود برای اندروید",
+    unavailableWindows: "مشاهده نسخه‌های ویندوز",
+    unavailableAndroid: "مشاهده نسخه‌های اندروید",
     otherInstallersLink: "نسخه‌های MSI، پرتابل و معماری‌های اندروید",
     viewReleases: "مشاهده همه نسخه‌ها در گیت‌هاب",
     loadingVersion: "در حال دریافت اطلاعات نسخه از گیت‌هاب…",
@@ -46,6 +51,17 @@ export const fa: TranslationContent = {
     title: "پل مستقیم بین دو دستگاه",
     directionWinToAndroid: "ویندوز ← اندروید",
     directionAndroidToWin: "اندروید ← ویندوز",
+    pauseLabel: "توقف شبیه‌سازی",
+    playLabel: "ادامه شبیه‌سازی",
+    stagesAriaLabel: "مراحل انتقال فایل",
+    chunksBadge: "256 KiB chunks",
+    shaOkBadge: "SHA-256 OK",
+    outboundQueue: "صف ارسال",
+    safUploadSource: "انتخاب فایل از SAF",
+    readyBadge: "آماده",
+    sendBadge: "ارسال",
+    recvBadge: "دریافت",
+    committedBadge: "ثبت‌شده",
     stages: [
       {
         id: "hotspot",
@@ -97,6 +113,7 @@ export const fa: TranslationContent = {
     title: "چهار گام شفاف از اجرا تا انتقال فایل.",
     subtitle:
       "طراحی‌شده بر پایه APIهای رسمی WinRT در ویندوز و Storage Access Framework در اندروید؛ بدون ترفندهای منسوخ netsh و بدون فرض IP ثابت.",
+    topologyLabel: "توپولوژی شبکه محلی",
     steps: [
       {
         number: "01",
@@ -183,6 +200,7 @@ export const fa: TranslationContent = {
     title: "اعتماد محلی متکی بر مجاورت فیزیکی.",
     subtitle:
       "AmrolDrop هیچ فایل، توکن یا داده‌ای را به سرور خارجی ارسال نمی‌کند. امنیت بر سازوکارهای رمزنگاری قابل بررسی بنا شده و بدون ادعاهای اغراق‌آمیز بیان می‌شود.",
+    tabsAriaLabel: "بخش‌های معماری امنیتی",
     tabs: [
       {
         id: "tls",
@@ -288,7 +306,7 @@ export const fa: TranslationContent = {
     copiedLabel: "کپی شد",
     copyLabel: "کپی SHA-256",
     allReleases: "همه نسخه‌ها در گیت‌هاب",
-    checksumsLink: "فایل SHA256SUMS.txt",
+    checksumsLink: "فایل ‎SHA256SUMS.txt",
     unavailableTitle: "فایل دانلود در حال حاضر در دسترس نیست",
     unavailableDescription:
       "دریافت فایل نصب برای این پلتفرم با خطا روبه‌رو شد یا فایلی منتشر نشده است. لطفاً مستقیماً صفحه Releases گیت‌هاب را بررسی کنید.",
@@ -296,11 +314,11 @@ export const fa: TranslationContent = {
       title: "نسخه ویندوز",
       subtitle: "میزبان دسکتاپ Tauri 2 + Rust",
       compatibilityText: "ویندوز ۱۰ و ۱۱ (۶۴ بیتی x64) • نیازمند Microsoft Edge WebView2 Runtime",
-      nsisLabel: "دانلود نصب‌کننده NSIS (.exe)",
+      nsisLabel: "دانلود نصب‌کننده NSIS (‎.exe)",
       nsisBadge: "پیشنهادی",
-      msiLabel: "دانلود بسته نصبی MSI (.msi)",
-      portableLabel: "نسخه پرتابل (.exe)",
-      portableAction: "دانلود .exe",
+      msiLabel: "دانلود بسته نصبی MSI (‎.msi)",
+      portableLabel: "نسخه پرتابل (‎.exe)",
+      portableAction: "دانلود ‎.exe",
       assetMissing: "فایل نصب‌کننده در آخرین نسخه یافت نشد",
     },
     android: {
@@ -370,9 +388,12 @@ export const fa: TranslationContent = {
     formerlyNote: "AmrolDrop (سابقاً DropLink)",
     reposHeading: "مخازن کد منبع",
     releasesHeading: "انتشارها",
+    docsHeading: "مستندات",
     desktopRepo: "دسکتاپ ویندوز (amroldrop/desktop)",
     mobileRepo: "اپلیکیشن اندروید (amroldrop/mobile)",
     websiteRepo: "وب‌سایت (amroldrop/web-ui)",
+    desktopDocs: "مستندات و README دسکتاپ",
+    mobileDocs: "مستندات و README اندروید",
     desktopReleases: "نسخه‌های ویندوز",
     mobileReleases: "نسخه‌های اندروید",
     orgProfile: "سازمان AmrolDrop در گیت‌هاب",

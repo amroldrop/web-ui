@@ -42,19 +42,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="font-display text-lg font-bold tracking-tight text-ink">
                 AmrolDrop
               </span>
-              <span className="hidden rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink-muted sm:inline-block">
+              <span className="hidden rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink-muted xl:inline-block">
                 {t.nav.formerly}
               </span>
             </div>
           </div>
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
+        <nav aria-label={t.nav.primaryNavAriaLabel} className="hidden items-center gap-5 lg:flex">
           {navLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-ink-muted transition-colors hover:text-ink focus:outline-none focus-visible:text-cobalt"
+              className="whitespace-nowrap text-sm font-medium text-ink-muted transition-colors hover:text-ink focus:outline-none focus-visible:text-cobalt"
             >
               {item.label}
             </a>
@@ -99,8 +99,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
-            aria-label="Toggle navigation menu"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-ink md:hidden"
+            aria-label={t.nav.toggleMenuAriaLabel}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-ink lg:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -109,8 +109,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {mobileOpen && (
         <nav
-          aria-label="Mobile navigation"
-          className="border-t border-line bg-surface px-4 py-3 md:hidden"
+          aria-label={t.nav.mobileNavAriaLabel}
+          className="border-t border-line bg-surface px-4 py-3 lg:hidden"
         >
           <div className="flex flex-col gap-2">
             {navLinks.map((item) => (

@@ -31,10 +31,32 @@ const ChecksumRow: React.FC<{
   if (!artifact.sha256) return null;
 
   const handleCopy = async () => {
+    const text = artifact.sha256;
+    if (!text) return;
     try {
-      await navigator.clipboard.writeText(artifact.sha256!);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 1800);
+        return;
+      }
+    } catch {
+      // Fall back to execCommand copy below
+    }
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(textarea);
+      if (ok) {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 1800);
+      }
     } catch {
       // Clipboard unavailable
     }
@@ -43,7 +65,8 @@ const ChecksumRow: React.FC<{
   return (
     <div className="mt-2 flex items-center justify-between gap-2 rounded-md border border-line/70 bg-paper px-2.5 py-1.5 font-mono text-[11px] text-ink-muted">
       <span className="truncate">
-        {t.downloads.sha256Label}: {shortenDigest(artifact.sha256)}
+        {t.downloads.sha256Label}:{" "}
+        <bdi dir="ltr">{shortenDigest(artifact.sha256)}</bdi>
       </span>
       <button
         type="button"
@@ -150,9 +173,9 @@ export const DownloadsSection: React.FC<DownloadsSectionProps> = ({
                 </div>
 
                 {win && (
-                  <div className="text-end font-mono">
+                  <div className="font-mono sm:text-end">
                     <span className="inline-block rounded-md bg-cobalt-soft px-2.5 py-1 text-xs font-semibold text-cobalt">
-                      {t.downloads.latestTag}: {win.tagName}
+                      {t.downloads.latestTag}: <bdi dir="ltr">{win.tagName}</bdi>
                     </span>
                     <p className="mt-1 text-[11px] text-ink-muted">
                       {t.downloads.publishedOn}: {formatReleaseDate(win.publishedAt, lang)}
@@ -196,7 +219,8 @@ export const DownloadsSection: React.FC<DownloadsSectionProps> = ({
                             </span>
                           </div>
                           <p className="mt-1 font-mono text-xs text-ink-muted">
-                            {win.nsisInstaller.name} • {formatBytes(win.nsisInstaller.size, lang)}
+                            <bdi dir="ltr">{win.nsisInstaller.name}</bdi> •{" "}
+                            <bdi dir="ltr">{formatBytes(win.nsisInstaller.size, lang)}</bdi>
                           </p>
                         </div>
                         <a
@@ -224,7 +248,8 @@ export const DownloadsSection: React.FC<DownloadsSectionProps> = ({
                             {t.downloads.windows.msiLabel}
                           </p>
                           <p className="mt-1 font-mono text-xs text-ink-muted">
-                            {win.msiInstaller.name} • {formatBytes(win.msiInstaller.size, lang)}
+                            <bdi dir="ltr">{win.msiInstaller.name}</bdi> •{" "}
+                            <bdi dir="ltr">{formatBytes(win.msiInstaller.size, lang)}</bdi>
                           </p>
                         </div>
                         <a
@@ -251,7 +276,9 @@ export const DownloadsSection: React.FC<DownloadsSectionProps> = ({
                           {t.downloads.windows.portableLabel}
                         </span>
                         <span className="ms-2 font-mono text-ink-muted">
-                          {win.portableExecutable.name} ({formatBytes(win.portableExecutable.size, lang)})
+                          <bdi dir="ltr">
+                            {win.portableExecutable.name} ({formatBytes(win.portableExecutable.size, lang)})
+                          </bdi>
                         </span>
                       </div>
                       <a
@@ -308,9 +335,9 @@ export const DownloadsSection: React.FC<DownloadsSectionProps> = ({
                 </div>
 
                 {android && (
-                  <div className="text-end font-mono">
+                  <div className="font-mono sm:text-end">
                     <span className="inline-block rounded-md bg-mint/15 px-2.5 py-1 text-xs font-semibold text-mint">
-                      {t.downloads.latestTag}: {android.tagName}
+                      {t.downloads.latestTag}: <bdi dir="ltr">{android.tagName}</bdi>
                     </span>
                     <p className="mt-1 text-[11px] text-ink-muted">
                       {t.downloads.publishedOn}: {formatReleaseDate(android.publishedAt, lang)}
@@ -353,8 +380,9 @@ export const DownloadsSection: React.FC<DownloadsSectionProps> = ({
                           </span>
                         </div>
                         <p className="mt-1 font-mono text-xs text-ink-muted">
-                          {android.recommendedApk.name} • {android.recommendedApk.architecture} •{" "}
-                          {formatBytes(android.recommendedApk.size, lang)}
+                          <bdi dir="ltr">{android.recommendedApk.name}</bdi> •{" "}
+                          <bdi dir="ltr">{android.recommendedApk.architecture}</bdi> •{" "}
+                          <bdi dir="ltr">{formatBytes(android.recommendedApk.size, lang)}</bdi>
                         </p>
                       </div>
 
@@ -396,10 +424,11 @@ export const DownloadsSection: React.FC<DownloadsSectionProps> = ({
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                   <p className="font-mono text-xs font-semibold text-ink">
-                                    {apk.name}
+                                    <bdi dir="ltr">{apk.name}</bdi>
                                   </p>
                                   <p className="font-mono text-[11px] text-ink-muted">
-                                    {apk.architecture} • {formatBytes(apk.size, lang)}
+                                    <bdi dir="ltr">{apk.architecture}</bdi> •{" "}
+                                    <bdi dir="ltr">{formatBytes(apk.size, lang)}</bdi>
                                   </p>
                                 </div>
                                 <a

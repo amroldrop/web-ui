@@ -11,6 +11,7 @@ const REPOS = {
 };
 
 function selectLatestPublished(releases) {
+  if (!Array.isArray(releases)) return null;
   const nonDraft = releases.filter((r) => !r.draft && r.tag_name);
   if (nonDraft.length === 0) return null;
   const stable = nonDraft.filter((r) => !r.prerelease);

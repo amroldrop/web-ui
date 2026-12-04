@@ -26,19 +26,17 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ t }) => {
             </p>
 
             {/* Minimal Topology Schematic */}
-            <div
-              dir="ltr"
-              className="mt-8 rounded-2xl border border-line bg-surface p-5"
-            >
+            <div className="mt-8 rounded-2xl border border-line bg-surface p-5">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-ink-subtle">
-                Local Network Topology
+                {t.howItWorks.topologyLabel}
               </p>
-              <svg
-                viewBox="0 0 360 110"
-                className="mt-3 w-full"
-                fill="none"
-                aria-hidden="true"
-              >
+              <div dir="ltr" className="mt-3">
+                <svg
+                  viewBox="0 0 360 110"
+                  className="w-full"
+                  fill="none"
+                  aria-hidden="true"
+                >
                 <rect
                   x="6"
                   y="18"
@@ -99,7 +97,8 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ t }) => {
                 <text x="256" y="79" className="fill-ink-subtle text-[9px]" fontFamily="monospace">
                   Kotlin SAF
                 </text>
-              </svg>
+                </svg>
+              </div>
             </div>
           </div>
 
@@ -130,7 +129,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ t }) => {
                         {step.detail}
                       </p>
                       <div className="mt-3 inline-flex items-center rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-[11px] text-ink-muted">
-                        {step.techNote}
+                        <bdi dir="ltr">{step.techNote}</bdi>
                       </div>
                     </div>
                   </li>

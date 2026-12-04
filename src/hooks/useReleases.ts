@@ -49,7 +49,7 @@ export function useReleases(): ReleasesState & { refresh: () => Promise<void> } 
 
     async function init() {
       const cached = readSessionCachedReleases();
-      if (cached) {
+      if (cached && cached.desktopRaw && cached.mobileRaw) {
         setState({
           status: "live",
           desktop: parseWindowsRelease(cached.desktopRaw),
@@ -64,14 +64,17 @@ export function useReleases(): ReleasesState & { refresh: () => Promise<void> } 
       const snapshot = await loadBuildSnapshot(controller.signal);
       if (controller.signal.aborted) return;
 
-      if (snapshot && (snapshot.desktopRaw || snapshot.mobileRaw)) {
+      const initialDesktopRaw = cached?.desktopRaw ?? snapshot?.desktopRaw ?? null;
+      const initialMobileRaw = cached?.mobileRaw ?? snapshot?.mobileRaw ?? null;
+
+      if (initialDesktopRaw || initialMobileRaw) {
         setState({
-          status: "snapshot",
-          desktop: parseWindowsRelease(snapshot.desktopRaw),
-          mobile: parseAndroidRelease(snapshot.mobileRaw),
+          status: cached ? "live" : "snapshot",
+          desktop: parseWindowsRelease(initialDesktopRaw),
+          mobile: parseAndroidRelease(initialMobileRaw),
           desktopError: null,
           mobileError: null,
-          lastSyncedAt: snapshot.generatedAt,
+          lastSyncedAt: cached?.cachedAt ?? snapshot?.generatedAt ?? null,
         });
       }
 
@@ -92,7 +95,14 @@ export function useReleases(): ReleasesState & { refresh: () => Promise<void> } 
 
   const refresh = useCallback(async () => {
     setState((prev) => ({ ...prev, status: "loading" }));
-    await syncLive();
+    try {
+      await syncLive();
+    } catch {
+      setState((prev) => ({
+        ...prev,
+        status: prev.desktop || prev.mobile ? "snapshot" : "error",
+      }));
+    }
   }, [syncLive]);
 
   return { ...state, refresh };

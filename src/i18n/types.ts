@@ -7,6 +7,9 @@ export interface TranslationContent {
   };
   nav: {
     skipToContent: string;
+    primaryNavAriaLabel: string;
+    mobileNavAriaLabel: string;
+    toggleMenuAriaLabel: string;
     howItWorks: string;
     capabilities: string;
     security: string;
@@ -26,6 +29,8 @@ export interface TranslationContent {
     subheadline: string;
     downloadWindows: string;
     downloadAndroid: string;
+    unavailableWindows: string;
+    unavailableAndroid: string;
     otherInstallersLink: string;
     viewReleases: string;
     loadingVersion: string;
@@ -43,6 +48,17 @@ export interface TranslationContent {
     title: string;
     directionWinToAndroid: string;
     directionAndroidToWin: string;
+    pauseLabel: string;
+    playLabel: string;
+    stagesAriaLabel: string;
+    chunksBadge: string;
+    shaOkBadge: string;
+    outboundQueue: string;
+    safUploadSource: string;
+    readyBadge: string;
+    sendBadge: string;
+    recvBadge: string;
+    committedBadge: string;
     stages: {
       id: "hotspot" | "qr" | "stream" | "verified";
       label: string;
@@ -63,6 +79,7 @@ export interface TranslationContent {
     eyebrow: string;
     title: string;
     subtitle: string;
+    topologyLabel: string;
     steps: {
       number: string;
       title: string;
@@ -85,6 +102,7 @@ export interface TranslationContent {
     eyebrow: string;
     title: string;
     subtitle: string;
+    tabsAriaLabel: string;
     tabs: {
       id: "tls" | "pairing" | "integrity" | "verification";
       label: string;
@@ -155,9 +173,12 @@ export interface TranslationContent {
     formerlyNote: string;
     reposHeading: string;
     releasesHeading: string;
+    docsHeading: string;
     desktopRepo: string;
     mobileRepo: string;
     websiteRepo: string;
+    desktopDocs: string;
+    mobileDocs: string;
     desktopReleases: string;
     mobileReleases: string;
     orgProfile: string;

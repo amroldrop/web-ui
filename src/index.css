@@ -77,7 +77,7 @@
 /* Packet travel animation along wireless bridge */
 @keyframes packet-forward {
   0% {
-    transform: translateX(0);
+    left: 0%;
     opacity: 0;
   }
   15% {
@@ -87,14 +87,14 @@
     opacity: 1;
   }
   100% {
-    transform: translateX(132px);
+    left: calc(100% - 20px);
     opacity: 0;
   }
 }
 
 @keyframes packet-reverse {
   0% {
-    transform: translateX(132px);
+    left: calc(100% - 20px);
     opacity: 0;
   }
   15% {
@@ -104,7 +104,7 @@
     opacity: 1;
   }
   100% {
-    transform: translateX(0);
+    left: 0%;
     opacity: 0;
   }
 }

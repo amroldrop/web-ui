@@ -8,8 +8,23 @@ interface SecurityDeckSectionProps {
 
 export const SecurityDeckSection: React.FC<SecurityDeckSectionProps> = ({ t }) => {
   const [activeTabId, setActiveTabId] = useState(t.security.tabs[0].id);
-  const currentTab =
-    t.security.tabs.find((tab) => tab.id === activeTabId) ?? t.security.tabs[0];
+  const currentTabIndex = Math.max(
+    0,
+    t.security.tabs.findIndex((tab) => tab.id === activeTabId)
+  );
+  const currentTab = t.security.tabs[currentTabIndex] ?? t.security.tabs[0];
+
+  const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setActiveTabId(t.security.tabs[(idx + 1) % t.security.tabs.length].id);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setActiveTabId(
+        t.security.tabs[(idx - 1 + t.security.tabs.length) % t.security.tabs.length].id
+      );
+    }
+  };
 
   return (
     <section
@@ -40,18 +55,21 @@ export const SecurityDeckSection: React.FC<SecurityDeckSectionProps> = ({ t }) =
         <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-instrument-panel">
           <div
             role="tablist"
-            aria-label="Security architecture tabs"
+            aria-label={t.security.tabsAriaLabel}
             className="flex flex-wrap border-b border-white/10 bg-black/25"
           >
-            {t.security.tabs.map((tab) => {
+            {t.security.tabs.map((tab, idx) => {
               const selected = tab.id === currentTab.id;
               return (
                 <button
                   key={tab.id}
+                  id={`sec-tab-${tab.id}`}
                   type="button"
                   role="tab"
                   aria-selected={selected}
+                  aria-controls={`sec-panel-${tab.id}`}
                   onClick={() => setActiveTabId(tab.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   className={`border-b-2 px-4 py-3.5 font-mono text-xs font-semibold transition-colors focus:outline-none focus-visible:bg-white/10 sm:px-6 ${
                     selected
                       ? "border-[#4E78FF] bg-white/5 text-white"
@@ -64,7 +82,12 @@ export const SecurityDeckSection: React.FC<SecurityDeckSectionProps> = ({ t }) =
             })}
           </div>
 
-          <div className="grid grid-cols-1 gap-8 p-6 lg:grid-cols-12 lg:p-8">
+          <div
+            id={`sec-panel-${currentTab.id}`}
+            role="tabpanel"
+            aria-labelledby={`sec-tab-${currentTab.id}`}
+            className="grid grid-cols-1 gap-8 p-6 lg:grid-cols-12 lg:p-8"
+          >
             <div className="lg:col-span-7">
               <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
                 {currentTab.headline}

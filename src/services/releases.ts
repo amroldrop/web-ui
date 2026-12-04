@@ -48,6 +48,7 @@ function toArtifact(
 export function selectLatestPublishedRelease(
   releases: GitHubReleaseRaw[]
 ): GitHubReleaseRaw | null {
+  if (!Array.isArray(releases)) return null;
   const nonDraft = releases.filter((r) => !r.draft && r.tag_name);
   if (nonDraft.length === 0) return null;
   const stable = nonDraft.filter((r) => !r.prerelease);
@@ -111,7 +112,10 @@ export function parseWindowsRelease(
     tagName: raw.tag_name,
     releaseName: raw.name?.trim() || raw.tag_name,
     publishedAt: raw.published_at || raw.created_at || null,
-    htmlUrl: raw.html_url || REPOSITORIES.desktop.releasesUrl,
+    htmlUrl:
+      raw.html_url && isValidDownloadUrl(raw.html_url)
+        ? raw.html_url
+        : REPOSITORIES.desktop.releasesUrl,
     prerelease: Boolean(raw.prerelease),
     nsisInstaller: nsisRaw ? toArtifact(nsisRaw, inferWinArch(nsisRaw.name), "NSIS") : null,
     msiInstaller: msiRaw ? toArtifact(msiRaw, inferWinArch(msiRaw.name), "MSI") : null,
@@ -187,7 +191,10 @@ export function parseAndroidRelease(
     tagName: raw.tag_name,
     releaseName: raw.name?.trim() || raw.tag_name,
     publishedAt: raw.published_at || raw.created_at || null,
-    htmlUrl: raw.html_url || REPOSITORIES.mobile.releasesUrl,
+    htmlUrl:
+      raw.html_url && isValidDownloadUrl(raw.html_url)
+        ? raw.html_url
+        : REPOSITORIES.mobile.releasesUrl,
     prerelease: Boolean(raw.prerelease),
     recommendedApk,
     apkVariants: apkArtifacts,

@@ -117,10 +117,22 @@ describe("AmrolDrop Website", () => {
       "https://github.com/amroldrop/mobile/releases/download/v0.2.0/app-arm64-v8a-release.apk"
     );
 
-    // Interactive simulator direction toggle
+    // Interactive simulator direction toggle updates both Windows & Android nodes
+    expect(screen.getByText(/SAF Receive Tree/i)).toBeInTheDocument();
     const dirBtn = screen.getByRole("button", { name: /Windows → Android/i });
     await user.click(dirBtn);
     expect(screen.getByRole("button", { name: /Android → Windows/i })).toBeInTheDocument();
+    expect(screen.getByText(/SAF Picker Upload/i)).toBeInTheDocument();
+
+    // Footer includes real Documentation links
+    expect(screen.getByRole("link", { name: /Desktop README & Docs/i })).toHaveAttribute(
+      "href",
+      "https://github.com/amroldrop/desktop#readme"
+    );
+    expect(screen.getByRole("link", { name: /Android README & Docs/i })).toHaveAttribute(
+      "href",
+      "https://github.com/amroldrop/mobile#readme"
+    );
 
     // Security deck tab switch
     const maturityTab = screen.getByRole("tab", { name: /Test & Maturity Status/i });
@@ -210,6 +222,40 @@ describe("AmrolDrop Website", () => {
 
     expect(screen.queryByRole("link", { name: /NSIS \(\.exe\)/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /APK \(arm64-v8a\)/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /^Download for Windows$/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /^Download for Android$/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /View Windows Releases/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /View Android Releases/i })).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /All GitHub Releases/i }).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("preserves snapshot fallback when sessionStorage has only partial release data", async () => {
+    window.sessionStorage.setItem(
+      "amroldrop_github_releases_v1",
+      JSON.stringify({
+        timestamp: Date.now(),
+        cachedAt: "2026-12-04T10:00:00Z",
+        desktopRaw: null,
+        mobileRaw: MOCK_SNAPSHOT.mobileRaw,
+      })
+    );
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("releases.json")) {
+          return new Response(JSON.stringify(MOCK_SNAPSHOT), { status: 200 });
+        }
+        return new Response("Rate limited", { status: 403 });
+      })
+    );
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/AmrolDrop_0\.1\.0_x64-setup\.exe/)).toBeInTheDocument();
+    });
+    expect(screen.getByText(/app-arm64-v8a-release\.apk/)).toBeInTheDocument();
   });
 });
