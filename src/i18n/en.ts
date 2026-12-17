@@ -376,7 +376,7 @@ export const en: TranslationContent = {
       {
         question: "How do I install the Android APK?",
         answer:
-          "Download the arm64-v8a release APK (recommended for almost all modern Android phones) or the Universal APK from the Downloads section, open it on your phone, and allow 'Install unknown apps' for your browser or file manager—or install via ADB with adb install -r. Note that current v0.2.0 release APKs are signed with the Android debug keystore for sideloading.",
+          "Download the arm64-v8a release APK (recommended for almost all modern Android phones) from the Downloads section, open it on your phone, and allow 'Install unknown apps' for your browser or file manager—or install via ADB with adb install -r. Note that current release APKs are signed with the Android debug keystore for sideloading.",
       },
       {
         question: "Why does Windows Firewall request permission?",
